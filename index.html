@@ -1,58 +1,184 @@
-Solidd Sitez logo Solidd Sitez
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backcourt Reserve | Trusted Vendors</title>
+<!--
+  HOW TO EDIT THIS PAGE
+  1. Search for PRICE and type your real price.
+  2. Search for WHOP-LINK and paste your Whop checkout link in place of the #.
+  3. To add another vendor, copy a whole <div class="product"> ... </div> block
+     (between "START PACK" and "END PACK") and paste it right after the last one.
+-->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0b0b0b; color: #ffffff; line-height: 1.5; position: relative; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('images/logo.png'); background-repeat: no-repeat; background-position: center 40vh; background-size: min(60vw, 600px); opacity: 0.05; z-index: 0; pointer-events: none; }
+nav, main, footer { position: relative; z-index: 1; }
+.ig-banner { display: block; text-align: center; background: #ffffff; color: #000000; font-size: 13px; font-weight: 700; padding: 10px 5%; position: relative; z-index: 2; letter-spacing: -0.2px; }
+.ig-banner:hover { background: #e5e5e5; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 7%; border-bottom: 1px solid #1f1f1f; position: sticky; top: 0; background: rgba(11, 11, 11, 0.95); backdrop-filter: blur(12px); z-index: 100; gap: 20px; }
+.logo-link { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.logo-img { height: 38px; width: 38px; display: block; border-radius: 50%; }
+.logo-text { font-size: 17px; font-weight: 900; letter-spacing: -0.5px; white-space: nowrap; }
+.nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: #a0a0a0; }
+.nav-links a { white-space: nowrap; font-weight: 500; }
+.nav-links a:hover { color: #ffffff; }
+.nav-links .social-icon { display: flex; align-items: center; }
+.nav-links .social-icon svg { width: 20px; height: 20px; }
+.hero { min-height: 60vh; display: flex; align-items: center; padding: 60px 7%; background: radial-gradient(circle at 80% 20%, #222222 0%, transparent 40%); }
+.hero-content { max-width: 750px; }
+.tag { display: inline-block; padding: 6px 12px; border: 1px solid #333333; border-radius: 100px; color: #a0a0a0; font-size: 11px; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.hero h1 { font-size: clamp(42px, 8vw, 84px); line-height: 0.95; letter-spacing: -3px; margin-bottom: 20px; font-weight: 900; }
+.hero p { max-width: 500px; color: #888888; font-size: 16px; margin-bottom: 28px; }
+.button { display: inline-block; background: #ffffff; color: #000000; padding: 14px 28px; border-radius: 8px; font-weight: 800; transition: 0.2s ease; font-size: 14px; letter-spacing: -0.2px; }
+.button:hover { transform: translateY(-2px); background: #e0e0e0; }
+section { padding: 60px 7%; position: relative; }
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; gap: 20px; flex-wrap: wrap; }
+.section-header h2 { font-size: 32px; letter-spacing: -1.5px; font-weight: 800; }
+.section-header p { color: #777777; max-width: 400px; font-size: 14px; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.product { background: #121212; border: 1px solid #222222; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; transition: all 0.25s ease; }
+.product:hover { transform: translateY(-4px); border-color: #3d3d3d; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+.product h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.2px; }
+.product p { color: #777777; font-size: 13px; margin-bottom: 12px; }
+.product ul { color: #aaaaaa; font-size: 13px; padding-left: 18px; margin-bottom: 18px; flex-grow: 1; }
+.price { font-weight: 800; font-size: 22px; margin-bottom: 12px; }
+.buy-button { display: block; text-align: center; padding: 12px; background: #ffffff; color: #000000; border-radius: 6px; font-weight: 800; font-size: 14px; letter-spacing: -0.2px; }
+.buy-button:hover { background: #e0e0e0; }
+.coming-soon { border-style: dashed; justify-content: center; text-align: center; opacity: 0.7; }
+.coming-soon:hover { transform: none; box-shadow: none; border-color: #222222; }
+.coming-soon p { margin: 0; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.about h2 { font-size: 40px; line-height: 1; letter-spacing: -2px; font-weight: 900; }
+.about p { color: #888888; font-size: 15px; margin-top: 15px; }
+.about-box { border: 1px solid #222222; border-radius: 12px; padding: 26px; background: #121212; }
+.about-box div { padding: 15px 0; border-bottom: 1px solid #1f1f1f; }
+.about-box div:last-child { border-bottom: none; }
+.about-box strong { display: block; margin-bottom: 2px; font-size: 15px; }
+.about-box span { color: #666666; font-size: 13px; }
+.cta { text-align: center; background: #121212; border-top: 1px solid #222222; border-bottom: 1px solid #222222; }
+.cta h2 { font-size: clamp(32px, 5vw, 60px); letter-spacing: -2px; margin-bottom: 16px; font-weight: 900; }
+.cta p { color: #777777; margin-bottom: 24px; }
+footer { padding: 36px 7%; color: #666666; font-size: 13px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #1f1f1f; flex-wrap: wrap; }
+footer a:hover { color: #aaaaaa; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+@media (max-width: 800px) {
+  .about { grid-template-columns: 1fr; }
+  .hero { min-height: 55vh; }
+  .hero h1 { letter-spacing: -2px; }
+  .nav-links { gap: 16px; font-size: 13px; }
+  .logo-text { font-size: 15px; }
+  .logo-img { height: 32px; width: 32px; }
+  body::before { background-size: min(80vw, 400px); }
+}
+@media (max-width: 500px) {
+  section { padding: 45px 5%; }
+  nav { padding: 14px 5%; }
+  footer { flex-direction: column; }
+  .logo-text { display: none; }
+}
+</style>
+</head>
+<body>
 
-# A website built like it means something.
+<a href="https://www.instagram.com/backcourt.reserve/" class="ig-banner" target="_blank" rel="noopener">
+  📸 Follow us on Instagram @backcourt.reserve for new vendor drops
+</a>
 
-Solidd Sitez designs and builds fast, clean websites for businesses that are ready to look as good online as they are in person.
+<nav>
+  <a href="#" class="logo-link">
+    <img src="images/logo.png" alt="Backcourt Reserve" class="logo-img">
+    <span class="logo-text">BACKCOURT RESERVE</span>
+  </a>
+  <div class="nav-links">
+    <a href="#shop">Vendors</a>
+    <a href="#about">About</a>
+    <a href="https://www.instagram.com/backcourt.reserve/" class="social-icon" target="_blank" rel="noopener" aria-label="Backcourt Reserve on Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.2" cy="6.8" r="1"/>
+      </svg>
+    </a>
+  </div>
+</nav>
 
-[My Work](#work)
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tag">Trusted Supplier Contacts</span>
+      <h1>GET ACCESS TO<br>MY TRUSTED<br>VENDORS.</h1>
+      <p>Verified suppliers for gear, apparel, and more. Buy direct and keep more profit.</p>
+      <a href="#shop" class="button">Browse supplier packs</a>
+    </div>
+  </section>
 
-## What I build
+  <section id="shop">
+    <div class="section-header">
+      <h2>Supplier Packs</h2>
+      <p>Pick a pack to get the vendor's contact info. New vendors added regularly.</p>
+    </div>
 
-Here's what I can make for you.
+    <div class="products">
 
-### One-page websites
+      <!-- START PACK -->
+      <div class="product">
+        <h3>Trusted Vendors</h3>
+        <p>Direct contact for a clothing supplier I trust.</p>
+        <ul>
+          <li>The vendor's contact info</li>
+          <li>Access sent right after payment</li>
+        </ul>
+        <!-- PRICE: change the number below -->
+        <div class="price">$10</div>
+        <!-- WHOP-LINK: replace the # with your Whop checkout link -->
+        <a class="buy-button" href="https://whop.com/checkout/plan_nwKrXt1IpejTS">Get access</a>
+      </div>
+      <!-- END PACK -->
 
-One simple page with everything people need to know about you. Best if you're just getting started.
+    </div>
+  </section>
 
-### Multi-page websites
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2>BUY DIRECT.<br>KEEP MORE.</h2>
+        <p>Backcourt Reserve shares the suppliers I trust, so you can skip the middleman and order straight from the source.</p>
+      </div>
+      <div class="about-box">
+        <div>
+          <strong>Trusted Vendors</strong>
+          <span>Suppliers I personally use and recommend.</span>
+        </div>
+        <div>
+          <strong>Direct Contact</strong>
+          <span>You get the vendor's contact info and order from them yourself.</span>
+        </div>
+        <div>
+          <strong>Your Own Orders</strong>
+          <span>Vendors set their own prices and minimum orders.</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-A website with several pages (like home, about, services, and contact), made just for your business.
+  <section class="cta">
+    <h2>READY TO FIND YOUR SUPPLIER?</h2>
+    <p>Get access to a trusted vendor today.</p>
+    <a href="#shop" class="button">Browse supplier packs</a>
+  </section>
+</main>
 
-### Online stores
+<footer>
+  <div>© 2026 Backcourt Reserve</div>
+  <div class="footer-links">
+    <a href="contact.html">Contact</a>
+    <a href="https://www.instagram.com/backcourt.reserve/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
 
-A website where people can see your products and buy them.
-
-## Sites I recently created
-
-No client sites up yet — these are quick mockups of the three builds above, so you can see the shape of each one.
-
-One-page site
-
-Custom build
-
-Online store
-
-Real projects will replace these as soon as the first few are done.
-
-[I want a website](#pricing)
-
-## Pricing & contact
-
-These are starting prices. Tell me what you need and I'll give you an exact quote.
-
-| Service | What you get | Price |
-| --- | --- | --- |
-| One-page websites | One simple page with everything people need to know about you. | From $100 |
-| Multi-page websites | Several pages (like home, about, services, and contact), made just for your business. | From $150 |
-| Online stores | A website where people can see your products and buy them. | From $250 |
-
-### Contact me
-
-Ready to get started? Send me a brief overview of your business and the type of website you're interested in, and I'll get back to you with the next steps.
-
-Email: [hello@soliddsitez.com](mailto:hello@soliddsitez.com)\
-Phone: +1 404-706-4268
-
-[Email me to get started](mailto:hello@soliddsitez.com) Call me
-
-Solidd Sitez — website design & build.
+</body>
+</html>
