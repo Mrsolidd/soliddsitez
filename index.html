@@ -7,149 +7,151 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: dark;
-    --bg: #14171b;
-    --surface: #1b1f24;
-    --line: #2a2f36;
-    --blue: #2460fc;
-    --blue-soft: #16274f;
-    --ink: #f2f4f6;
-    --ink-dim: #9aa1ad;
+    --bg: #0d1014; --surface: #151a21; --accent: #2460fc;
+    --ink: #f4f6f8; --ink-dim: #98a1ae;
+    --line: rgba(255,255,255,0.1); --glow: rgba(36,96,252,0.3);
+    --display: 'Unbounded', 'Arial Black', sans-serif;
+    --body: 'Manrope', 'Helvetica Neue', sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #14171b; --surface: #1b1f24; --line: #2a2f36;
-      --blue: #2460fc; --blue-soft: #16274f; --ink: #f2f4f6; --ink-dim: #9aa1ad;
-    }
+    :root:not([data-theme="light"]) { --bg: #0d1014; --surface: #151a21; --accent: #2460fc; --ink: #f4f6f8; --ink-dim: #98a1ae; }
   }
-  :root[data-theme="dark"] {
-    --bg: #14171b; --surface: #1b1f24; --line: #2a2f36;
-    --blue: #2460fc; --blue-soft: #16274f; --ink: #f2f4f6; --ink-dim: #9aa1ad;
-  }
+  :root[data-theme="dark"] { --bg: #0d1014; --surface: #151a21; --accent: #2460fc; --ink: #f4f6f8; --ink-dim: #98a1ae; }
 
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
+    margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.65; color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(60% 45% at 88% -5%, var(--glow), transparent 70%),
+      radial-gradient(40% 30% at 0% 55%, rgba(36,96,252,0.10), transparent 70%),
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: auto, auto, 56px 56px, 56px 56px;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
   }
-  h1, h2, h3 { font-family: 'Archivo', sans-serif; font-weight: 900; margin: 0; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
   p { margin: 0; }
-  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
 
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
-
-  /* recurring corner-bracket device, echoing the mark */
-  .bracket { position: relative; }
-  .bracket::before, .bracket::after {
-    content: ""; position: absolute; width: 18px; height: 18px;
-    border: 3px solid var(--blue); opacity: 0.9;
+  /* motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; transition-delay: calc(var(--i, 0) * 90ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    * { transition: none !important; }
   }
+
+  /* corner-bracket device from the logo */
+  .bracket::before, .bracket::after { content: ""; position: absolute; width: 22px; height: 22px; border: 3px solid var(--accent); pointer-events: none; }
   .bracket::before { top: -10px; left: -10px; border-right: 0; border-bottom: 0; }
-  .bracket::after  { bottom: -10px; right: -10px; border-left: 0; border-top: 0; }
+  .bracket::after { bottom: -10px; right: -10px; border-left: 0; border-top: 0; }
 
-  header {
-    padding: 64px 0 24px;
-  }
+  header { padding: 44px 0 0; }
   .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { width: 40px; height: 40px; display: block; border-radius: 6px; }
-  .brand span { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.01em; }
+  .brand img { width: 44px; height: 44px; border-radius: 8px; display: block; }
+  .brand span { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.02em; }
 
-  .hero { padding: 48px 0 72px; }
-  .hero h1 { font-size: clamp(36px, 7vw, 76px); line-height: 1.05; max-width: 16ch; }
-  .hero p.lede { margin-top: 22px; max-width: 52ch; color: var(--ink-dim); font-size: 20px; }
-  .hero .cta { margin-top: 34px; display: inline-flex; }
+  .hero { padding: 88px 0 110px; }
+  .hero h1 { font-size: clamp(38px, 8.4vw, 92px); line-height: 1.03; font-weight: 800; letter-spacing: -0.035em; max-width: 13ch; }
+  .hero h1 .thin { display: block; font-weight: 300; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lede { margin-top: 30px; max-width: 46ch; font-size: clamp(18px, 2.2vw, 22px); font-weight: 300; color: var(--ink-dim); }
+  .hero .actions { margin-top: 40px; }
+
   .btn {
-    display: inline-block; background: var(--blue); color: #fff; text-decoration: none;
-    font-weight: 600; padding: 13px 26px; border-radius: 4px; font-size: 15px;
-    transition: transform 0.15s ease, background 0.15s ease;
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 6px; border: 2px solid var(--accent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   }
-  .btn:hover { background: #3a73ff; }
-  .btn:focus-visible { outline: 3px solid var(--blue-soft); outline-offset: 3px; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -10px rgba(36,96,252,0.7); background: #3a73ff; border-color: #3a73ff; }
+  .btn:focus-visible { outline: 3px solid rgba(255,255,255,0.5); outline-offset: 3px; }
+  .btn.outline { background: transparent; color: var(--ink); }
+  .btn.outline:hover { background: rgba(36,96,252,0.15); border-color: var(--accent); }
 
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  .kicker { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 13px; color: var(--blue); margin-bottom: 14px; }
-  .section-head { max-width: 44ch; margin-bottom: 40px; }
-  .section-head h2 { font-size: clamp(24px, 4vw, 30px); }
-  .section-head p { color: var(--ink-dim); margin-top: 12px; font-size: 16px; }
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  .head { max-width: 40ch; margin-bottom: 56px; }
+  .head h2 { font-size: clamp(28px, 4.6vw, 48px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
+  .head p { margin-top: 16px; color: var(--ink-dim); font-weight: 300; font-size: 19px; }
 
-  .services { display: flex; flex-direction: column; gap: 0; }
-  .service { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 26px 0; border-top: 1px solid var(--line); }
-  .service:first-child { border-top: 0; }
-  .service h3 { font-size: 19px; }
-  .service p { color: var(--ink-dim); max-width: 52ch; font-size: 15.5px; }
-  .service .price-tag { font-family: 'Archivo', sans-serif; font-weight: 800; color: var(--blue); font-size: 17px; }
+  /* services: editorial rows, not cards */
+  .rows { border-bottom: 1px solid var(--line); }
+  .row { display: grid; gap: 10px; padding: 34px 0; border-top: 1px solid var(--line); }
+  .row h3 { font-size: clamp(22px, 3.2vw, 34px); font-weight: 500; transition: color 0.25s ease, transform 0.3s ease; }
+  .row p { color: var(--ink-dim); max-width: 44ch; }
+  .row:hover h3 { color: var(--accent); transform: translateX(12px); }
 
-  .steps { display: flex; flex-direction: column; gap: 0; counter-reset: step; }
-  .step { display: grid; grid-template-columns: 32px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
-  .step:first-child { border-top: 0; }
-  .step::before { counter-increment: step; content: counter(step); font-family: 'Archivo', sans-serif; font-weight: 800; color: var(--blue); font-size: 15px; }
-  .step h3 { font-size: 16px; margin-bottom: 4px; }
-  .step p { color: var(--ink-dim); font-size: 15px; }
+  /* work: one big frame, two small */
+  .mock-grid { display: grid; gap: 22px; }
+  .mock { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .mock:hover { transform: translateY(-6px); border-color: rgba(36,96,252,0.7); }
+  .bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .bar span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.14); }
+  .mbody { padding: 24px 20px 26px; }
+  .ln { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.1); margin-bottom: 10px; }
+  .w70 { width: 70%; } .w50 { width: 50%; } .w35 { width: 35%; }
+  .blk { height: 56px; border-radius: 6px; margin: 16px 0; background: linear-gradient(135deg, rgba(36,96,252,0.45), rgba(36,96,252,0.12)); }
+  .feature .blk { height: 160px; }
+  .pill { display: inline-block; width: 42px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.14); margin-right: 8px; }
+  .cta-ph { width: 96px; height: 28px; border-radius: 5px; background: var(--accent); }
+  .shop { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .shop div { height: 44px; border-radius: 5px; background: linear-gradient(135deg, rgba(36,96,252,0.4), rgba(36,96,252,0.1)); }
+  .cap { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--ink-dim); }
+  .note { margin-top: 32px; color: var(--ink-dim); font-size: 15px; max-width: 54ch; }
+  .work-cta { margin-top: 30px; }
 
-  .mock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; margin-top: 8px; }
-  .mock { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  .mock .bar { display: flex; gap: 5px; padding: 9px 11px; border-bottom: 1px solid var(--line); }
-  .mock .bar span { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
-  .mock .body { padding: 20px 14px 24px; }
-  .mock .ph-line { height: 7px; background: var(--line); border-radius: 3px; margin-bottom: 8px; }
-  .mock .ph-line.w60 { width: 60%; }
-  .mock .ph-line.w40 { width: 40%; }
-  .mock .ph-block { height: 46px; background: var(--blue-soft); border-radius: 4px; margin: 12px 0; }
-  .mock .ph-block.store { background: var(--blue-soft); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: auto; padding: 8px; }
-  .mock .ph-block.store div { height: 30px; background: rgba(36,96,252,0.35); border-radius: 3px; }
-  .mock .label { margin-top: 14px; font-size: 13px; color: var(--ink-dim); }
-  .note { margin-top: 28px; color: var(--ink-dim); font-size: 14.5px; max-width: 54ch; }
+  /* pricing table */
+  .table-wrap { border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,0.02); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 16px 26px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); border-bottom: 1px solid var(--line); }
+  th:last-child { text-align: right; }
+  td { padding: 26px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr { transition: background 0.25s ease; }
+  tbody tr:hover { background: rgba(36,96,252,0.08); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.name { font-family: var(--display); font-weight: 500; font-size: 19px; }
+  td.desc { color: var(--ink-dim); font-size: 16px; max-width: 38ch; }
+  td.price { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3vw, 34px); color: var(--accent); white-space: nowrap; text-align: right; }
 
-  footer { padding: 56px 0 80px; border-top: 1px solid var(--line); }
-  footer h2 { font-size: clamp(24px, 4vw, 30px); max-width: 16ch; }
-  footer p { color: var(--ink-dim); margin-top: 14px; max-width: 44ch; }
-  footer .btn { margin-top: 26px; }
-  .foot-note { margin-top: 60px; font-size: 13.5px; color: var(--ink-dim); opacity: 0.7; }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
-  table { width: 100%; border-collapse: collapse; min-width: 0; }
-  th, td { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
-  th { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 13px; color: var(--ink-dim); background: var(--surface); }
-  tr:last-child td { border-bottom: 0; }
-  td.name { font-weight: 600; }
-  td.desc { color: var(--ink-dim); }
-  td.price { font-family: 'Archivo', sans-serif; font-weight: 800; color: var(--blue); white-space: nowrap; }
-  .contact { margin-top: 44px; }
-  .contact h3 { font-size: 19px; }
-  .contact p { color: var(--ink-dim); margin-top: 8px; max-width: 46ch; font-size: 15.5px; }
+  .contact { margin-top: 72px; display: grid; gap: 28px; }
+  .contact h3 { font-size: clamp(24px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+  .contact p { color: var(--ink-dim); max-width: 46ch; margin-top: 14px; }
+  .contact .links { color: var(--ink); font-weight: 600; margin-top: 0; line-height: 2; }
+  .contact a:not(.btn) { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; transition: color 0.2s ease; }
+  .contact a:not(.btn):hover { color: var(--accent); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  .btn-row .btn { margin-top: 0; padding: 16px 32px; font-size: 16px; }
-  .btn.outline { background: transparent; border: 2px solid var(--blue); padding: 14px 30px; }
-  .btn.outline:hover { background: var(--blue-soft); }
+  .btn-row .btn { padding: 17px 34px; font-size: 16px; }
+
+  footer { padding: 40px 0 70px; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 14px; }
 
   @media (min-width: 860px) {
-    section { padding: 80px 0; }
-    .hero { padding: 64px 0 96px; }
-    .section-head h2 { font-size: 34px; }
-    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-    .service { border-top: 0; border-left: 3px solid var(--blue); padding: 4px 0 4px 20px; }
-    th, td { padding: 20px 24px; font-size: 16px; }
+    .row { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; }
+    .mock-grid { grid-template-columns: 1.5fr 1fr; }
+    .feature { grid-row: span 2; }
+    .contact { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
   }
   @media (max-width: 560px) {
     body { font-size: 16px; }
-    section { padding: 44px 0; }
+    section { padding: 56px 0; }
+    .hero { padding: 64px 0 80px; }
+    table, tbody { display: block; }
     thead { display: none; }
-    tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 16px; border-bottom: 1px solid var(--line); }
+    tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 20px; border-bottom: 1px solid var(--line); }
     tbody tr:last-child { border-bottom: 0; }
     td { padding: 0; border: 0; }
-    td.name { grid-column: 1; grid-row: 1; }
+    td.name { grid-column: 1; font-size: 17px; }
     td.price { grid-column: 2; grid-row: 1; }
-    td.desc { grid-column: 1 / -1; grid-row: 2; }
+    td.desc { grid-column: 1 / -1; }
   }
 </style>
 </head>
@@ -157,34 +159,34 @@
 
 <div class="wrap">
 
-  <header>
+  <header class="rise" style="--i:0">
     <div class="brand">
       <img src="data:image/webp;base64,UklGRm4aAABXRUJQVlA4IGIaAABQnACdASrgAeABPlEokUYjoqGhJXKowHAKCWVu4W9iAwXZt6N+0wdX/JX8re1Y3U8BflPssvMh8m/O/9P/ZfyZ+cv+X/vftN/QH+f9wD9Hf9f/Wvx97pHmA/oH+F/8v+X97P/Qf6r2Q/2z/QewB/Pv8V//+wd9AD9yPTS/c34Yf2m/bn2qv/xrR/nv+q9uH+N/Lf2L5nHuDYn7Tv439pP1n9u9vvZr8mtRH8g/mn+c3vkAH5r/Wf97/e/xv+Qb5f/e+hn8x6gHBM+hewL/P/8J+vvsVf+X+g9En1D/4P8H8Bv8y/sn/Z7Bv7o+zJ+yY2uFQdWsrq2L987KTOFQdWsYSG2L987KUN4iyExUHVrGEhti/fOzYGOJlx94JRZxUHVrGEl8vQiUA+hwdfSrWM1FZXd808tvLDTB2SSIbYwVKG8la783752UmlFri3JzOHjpg6+lXSrpT4RRFSXxDZBKkzc/Ll+wIutU+ERGTny/nXA57dydw4VB1a8K2axXKzAZQ9dlFBLwPOAcHjUU856Pgdlq6D3LxMhbJnndGWpPsK76EPpmHKSH6iwhh4o3n0HnQ4U+c/YOoKs69bi834jD3WB4q3mDcNDQDjs1Xoyc8P6tRLuz+qkZqQiRCjYOZb20QmWqxfFdhFPNTIOZ6ePTM2dPz+im+AY4bu27vFv5rw05CnwYB3jR3fTF+7SboW++buyys/GAOyLw62IflNN3R0IWXTeV2rewNvRe4vJNikImT6xv/P8e3OkpjBX0/dqpaG/JXRx0kpOelrMJVJNiJz9M6kWEJAWLauO2BCkDhE1hgDXnGvdB5Jx6NcIkSTncuD5UJe1PBV3dCd4n974dPmwH8jTYSUG3fDf/Ba3P+BZoLsNSybuFdiJIDnUZs0mm1sYE/T6H5iO5SX69H9TTZ/BjoF1eGBf5NIQ19jnjxK/LIc6075dMOkq/mVnshT1Nn4RfguGSxJv31TY4OmBQ3h/+ntlSarEzj01cat8VWSfKthAi6JeuKg6Y4sTo79qARCM71juYevLlvntEGNznrgRtsM+0x7Iy5tdkv86VRl2aFo+T8lEvATbwVVgcNIayaBh9Mcld8P050Fj4KFYQM54xGBP1ei2CT6RAecHtC7fLdC/9O+pjRFqrFbF0FY2ini88QjhO2FxzYovL2cMyoYi9UzgrAA9v/3bSuGRgpkIaXlJmoEOexwCgP7hws03JAII73SlIvihVoR3pdwfq/sRRaxf3dEACKmmRuqtflUCog3w9abIR284iaFQMr1sddznUs3U/lkfsGPVvX5fsL1f2aHsPa0/PVc9itOkg+h/uRyaHZCTmU0N1Eaut77I6Fk1iUPR4EzSmVbGQZdqClL1NWAziGIA9MPme4DVsY08ZdYqttfNnI6SO8bAaujCevMgvV9y4evPs5gCcNB2GhNS1szOKovMWf0VUeNhr86tQg4QHrPkEikF2UoqZqu6Hf2dlP5Oe+4vWA+oNs+nLHHM8BRNviqoLPAv2GCm93p7V9HTqsKgexfd12qee91mcuW/3FpQxRuL987MjqSUSkzjAmTHEWLBvAv39CLXX752e6tVa8KyMGfAXuNIcQpM4VB1axkh7Vaxg728sOrTPL9/QimB6oT7JW0mL9+kg6J5Ua+ZMeJkq1cVB19KtYwkNsX7C8dtRIB+EQAD+/ur60Jo+wAPlKgAAAAAMPLCFj1VJNi/ECR8cb2OgCYf2mMfy4jzeUHQIwvi0bZ46lEZR+ChS7Tnu8lGTVAP6RjlZzuFSDrPWZG+0ghRTskpgykCV31ZB8OVx6uUQNuaSxR7DCvqFB7UoTF2oTJWvooO5PH2FGY2R6rXJv/fWl1aFW/oyNkVkfUlvRclst8tkS3O0yQmzpwTM0aqp5MlcV3QCGWokpN8F6FX1HoD5kClC/sqg6vq3SykjV7Eq4lcs5aYkAABmAAA8JGCdUQdj1dR46f0gtIfs0L0LfHJJefBptPyh8HRoW/l9idW32v41gVxw1AyknCAy9bKl0WX8F6nrDn6AStRQQX/5FSl6vbf/guIwJQgkK+eP/BSS9Uy2XWEzQMmf/THrgEllkcxOvxHk8FMQFz+8bJ78nYtcZLCDT0jHbz6dEAL+gm3/c7wLUCF6cltLXFNH2uWmQIjHTuPSEas1vldS8rdMzx0LsIK9eJa49iwqUbQG0Q+Gyp5eBF7slC3maBFzsTbBF0XXBhkK4L2GVQbiKyi8nG5iT+Ebas0sP/8pn1+GXZ/2S7d5peatdHfvKn4iWlEu19YVE6uRRVJscwmB0eIC9IzOHe1MWyd0jkJGb6kBf7/vm4YuKzYWeTQXSC+4ZmyVajfxdqyzPVnBYgNT2Dq0GQdMBpxh6byXa8HUJlpwMengWnh24okogEgElmukiU/KRgzOUuiz/McBrIMJXr2Flf8L0eZZkQjp39uIQrpYXQeHCDKRPnHI/gB79yjzKaIAs+vKymAG+Fkx2NUfL+mkT38E/5f+eG2s9trX9bU8qojgMxN9p3QAq7APADCeA3/Lb33TrBVlTDadCFrcvqWt4krgmiBfWrKKDYPcRttK3DnavSsn0oDut7gdq6sAg2t3SDCrRMJNux8EHF+ivCwgeayLM5pnjaIFClvKQAH9Ddf3dt/WQ0IqM22bLrfAXbwsi+ieRe9J8radob2YzB/Oe5mFioGf7aLsSsIOgQWdAVWVP/JJK9D1oXKYux1ta89WCmIBA6961LNwGMB4FVw3TzktL1e3PsxNp4JwjK97pn8mgKwQ/qyr/EmqK2a/5rHKhmJ+ev++kpGYWyqJSnHG2cZ9odsehnCWJ2SsZ/93e/ymcN9Y1zCLp3rilVsuQkkgJSZuk/7A17icRu5EzJm1KUx+L/W6SHpXW/v8oqdM/KOPO1fxDWaIwBSAu/NCEoxMoU1U7vEKB2QXlS1VR+5/Qal9hcvUoriU2DyN6I18kCsGG3O1RY+YDSzfdVMDlhL8nesBSjdgMMCBVNduqjsFh9YR/eqpO8bCrnw4obpe8f9pWQI58Jq2oazimXbhDYMEd8yYczIqSFoqJTIfQYXcAMc8SILheDT19Joz2K2cVyemz3meUCV2poyiE153Z4Uqwl/b4rnUbmlOQ+9B2vZUAYokQOUwj+lzte4CMip+/x7k1RvMXOXNJ97YeLaJtJ20A6E8gKTzUM7R8SEU5gEZ9EXy9fQhQSX8DesZUoUhINXmXKZLjQAOJczpUaiTRAHKA2GYZebE1uAgsjR+VUauduJe3RKAgrVVylfuf09kyfLVeHalIJ6JoWrykvCVSL43HdPjGsDj1wXUEbUyMTtJaaZG0SqV6uUs3JcZWkUGIHVdtx1KFb9SiXt0szz18l3+8KNhdbQOwxIn9l3AL151kMpYNwgZQkoc76smlHYgM9EPK72bsyBElQ+hgS+nUwJj4gIj8/5OdaF1SLn2vJUcLINW+hcz72/HkLN0BNBmpEmzocN/VMZYwlQc9Nn8mNDDSA6sFdm0bZef+unREdd1WfaD5youpcg9fQFdqR0JhSnBurH3l8c8JZ5HlwrOGNlPdFVH9HkztKtKgPtANVoSB//s6Pug+UBHp+cs8i4GPz0fjieSHyHBLnzR7zL8iOWYmExjNxD92FQpQFzR9HnH/Zx/+dzGbbYdRcB/+D/tJP2TewQp3+BzmR2sQLd9dL/I4LuDCDzagLAYDj7p1sMnu5LPY/W7DI6Dr0QdFCUbJY4XxaLAT4L9gv49DkrNqDqiIDcWJYW5cQAPlDKR4/mfAI+24aenM6cdGqdPcFAh+tdKd6vUpvR/0LwDO1qrZPN1OSbrOzn43xOoEj3v79CVecKjjV2bdNi58aJ0FFbL3iUk4CQoSKoX6b7+YcHyi8CGoKSElpxusUK903wTo6ULgJoDFUjVV0UVr4GTNkr9N347NTK8el4aSwPtjuLX89ve0PyNygkuOLmddWiQAaletIrDZ8F+Ir9oxW0/VrXsAkmRRJMSS3vt7sNp1teOdGbQRdr9eQEm+4HTZKJ6SxXI9VywP6hV6oJY02p5eUSEdYeaz8U2XfeoQ0Axo/KFJ4deEG2vj6//54U1LcV322t1Ye2e1hc1F+CSDfEdV3N9+Lm/aHxG0SHJ8ary6b8WjP051WeBwcPVg/TUZBARddHDMlbKlLz2Hcfdsero9TPtSOW0n4AJiNx0KDEeh0Vsfj/kkbN9hmq03smbunoxx//o7oxr9cH5H0gyV14QotMmBHBMwRaagFP5YGZwkqoOIYUY2kOMPAwWheO4FdI64RtrRI+nUEk0K7nfQvKr+e7RSOweNMcu6fSeQRybWH7ebG4ylifPkJ4YYDHOZL/wGUTfEqhSGe5tqm7h9PZLuXx9oMfPm0syLrJ4NGrXgBY1nkehuovevVikjIXm+YeJ+e703pk7JP07f/honPps8zfqbr9qjounbKJMbZLKUzlu4pmmnx7zL2RAPOofXRMaNDYPw/ID90Lu7DQonljM1J6vpncqpirFBdn2rIZR9xmzSRbKcXXqwviqXSZDTw6KVD+NgGuZRmF7ImRtSKSLODwqDDlUVRWWvIbSj6R6VR9Ftf8OXYC66UiisNcOmWQ8JPGMAuz4U/rPK1pPaNM+984XmRjAoU+psVVKJb30huCyEMD3ZzB8aatarlia7BcmyXtKez1+2pSCv0bSOxRMSs3NZuMWWeysJsQAT5nSuHR2A1icAcyw/V+/hI2cuWW/UHK0pbMOZBX0hCif6Mg0W7Is6s2s/flt6X/nV7aZb1TRTvupBUJmzfpv2WkgpyXu8Jk/vPZnRkhqXCKFeuNYdhFLIrEK2CYV9F9/Em8vpNGYeMNTQbk4B3hzIME4MuaY9hBFTmsFEhIdVUq//GSg4NALPYr5U8efVnGw9Z68v4q7RB9DBls0fAumxkJf2MlJTPrUxaI2OIffTDoaA9vePM064emiuwyyYYz7h03+J7C68e1c7VWVy8QG8ZentjRK1KTYspFablzlhTeLIF72daWltmd+H3pWqutzMz8UQYiU/14m9fTx3gKTbrrX+YC4kH3H+X+7lWhryBNNHs0xvG+vRqifVvMAn88ngwY6VrF8X02snpMfQrUjuDnZdcqsvf+i2g13VopN5ciN1nSbOzZ2XnWvfA0SShswd77x638iPm9OgUFr+6sx410fpIA3U2h05rKesOM/uJJxZECjyr5qR8wdNsE6bMUm0Ez4ryOtlUVJXXc9hYRqXE/57F6Ke1wejFh+336r7pw50DQK1UElz8rJYUKljjPaMj3ylteaSx/3xTI+k3TSS1N7OSnh+mABCmUHpBQZ3CX006wAAJER3t0JohGfzYgb+IFD79Tb4RZ411q7/oG20O7atzv84HiR0va8a1ZZ2mmf7S5AHvt9DoB6aSr4WK69Nk4IMm6Jry2FA5bxRExvjLezKzFn+X6z4o13MnfTF0m7pQeDgUq99uPWiFZGKPNfUhCcyOAwwm9+W7VyMxs8P1UcguLW6pzrEIsxqKVQaW5YDbrv85796uaVJer/8VdTXl692fDGmOcKu9meQM/1MumE9HLF5gKk37SwX41l/kENaC7aPKCOgp5X1ipoU9nphQYesNRTsL+hlmxHeO9VG15xGyoS8hA4rc/k6gtkTux3Hl6DKKLmdBBSOaX4zyCwIvLv9x4JUx+VkC7qFzq5Rsa1uVfGHl5A7/Zp+gZR4wBwWxTzcc4vYzRqK5cx1yllOmTgCmYIWyVCzgrbtAipsev6myEJBzqNt/WwJzdLmAKVzrEJNogDxrLKshqSM8GXUkiSdUfAeeTzdqUV551grDwM/NyEukMkbUjUwG1OsxmlTuoHdJA6yO7AY0S8r5jufKQj+hPiMETEW1PVVj4cR6P64JfuIj7Q4Ny28AIwbOTCVXhXyghWvlEoZJZnfQbJM7BNXdvKAfxgDz9fqNM0swh/E4X039/sJbrrdUUeR7pHCbE/KolGcWuAPFqxOYnomxsj494CAIV+8dY3P/+lhXvIZ3yOIxQf7M9/xUTnegq+000QqO58k6Bc6M7zVAExFKUQxRJ8u0od8Z54h34B5BUjkFtHRnNlqnr3QgaBIfmsp1ScMfpvPjD4rfGyCZsm6ssdCOv4T0YsLapcHp8xmDVrIFDI7l2j2zWiApaF9RfsaIZswJe7YtkjHGJn/q5szQoA0PUnbXz/BIJiXvcy87WltldlPBGqq1BnhMV7rQARKSHPYCZqDvaWLIUWkunnBpMLoUUXABC1YCdUoPsUIzbBr9Z9qsU7MfhNTLd8qpVeeKxsHphPWSu1wSt9CvBHLLir77as94gMD+yLcseeySOtv9gdh14XSNukX9ZKSUQquzspfkbvZWsDTWEPSmaUj9WQ/+MDK1NlU6/dNYGRcbPajXcUSkSMqgiAJchFOURQpU6XeCutMhOFdXApcGFr7mt37GpfbA2GdNKgPpcsPbsG8abOIAIrhBS5q6QRoKqTDAzYJ+38WEaWRbiJgRDSsoWzfT/n0mnIojyx1Y4xDwXxjji6shTim4OEFBrH3iV+DmgGoFImXaAA8rpGN/vGpQFxa4uoSXEEsGncYEK37K1T2ztB3ygnKfUYW2Fb2S8o7U9lBYgfU7KEkvIUndQ0Ys2IkGvXj+x6WZJx7JpsD0itdW2qFjJxN8E0p98Yy0OXmu6pHG9jBP8lwno3iHwihExNkUP2iSkE4jlg8Sx+VyYVx6uFq3M3oWUDq+gdmWnvIe5QxJXk0W4cbuaJJnFweTSXJQiWgWPSeJKhU5KF5FLJKg+6SM/yttm5tQwPLJ9uLmhP4TrjHANskqShmHFvrIRW98uNOSzW7OalxThzlf+OF+OQ7Z7ulCtaJBs0Z6idwOBtAHKBhNB0nPU/XqvGLr7B4EyIEz1LrGplBl897bbFX5pX2V0IdMmjlM7qHMPRDHMALW+Rv+HHmf/0nQU9cQF1EbAATW5Tso7Hf4tSQdcubinj/V8i7LZJp9kpTYyZuCTvcaAF6n1VisxbTIt+h29g4cchFJvP9qRC+34TSJUelQcOgRrxcCl9y3aTCuoF05yKehDsFhNEwDChBsB2VpZu5z/epzYTRofVeNBxC6NvvJnkF1egsF05l0P+viRx39OrynQTzHiQTjg0pJ2Nxw126E25UcqCVNcJeNbc/MYrZmOB0q/CqsFzRu12jFP2142B2oveXmgpfBAoOEpIBN4YeraR1iBjN1lqhAD6x0HB1Slbp/dzKbwHSQCxjD/530MztZk1Q+LVEl/0lWhAxdC9ZkwzXafkmhRxQ0P51EpUhcPl19dUJuTn4hzytgJf3zXDkRI1Hq/do88H3ChVTs8o1+0wZ157GUyc3niegqKqGo66FjGBmb9Hx0peDlPhr/+Gav/TsmFRnMJ5TlpRc+l8CwppH0wLSCfxtb3Wyovd4wVNDd3CrJPqhqGnisKTxLO9CL/XQc0yewQU/7OuFXH0OvL77uViA/VGpvgN+obf9PNOz1dWsnaIPwczjo8qrhS3/OX4FHDLKAI3ukc0Tfz9GvDSMJOdwR79g2ui7WAgcB7gJkoEn5bfciHE85TWYyxNqw27LybNO2PEVibY0prsbZH4GBEfg4gavTv/vDk9pOKiVAPWPIwc1F5sfyTlML4n2Q4XfyLBFnkZ7IZgqDi3iAov/fjlQOF0QUvJKLU8LwgR8iuLImhQH0XcEiBy28UQmsYhWK55/Yf7ACokVxFj7rXKnkJNXZ95IVgefmShhI06V2MNvT8V3AR89YIKZwO0FAH0UQk2pG7nZOicuh5rqORIguFB9MA/UgEvkDuxpfdee9VomN1PtZLM6L+HbuvIt6RzER3OKioeLQ/+oK5I28mnNoDoeh2P/Wwu8xwttxoMWmOzO/EEjP9kWAuDH8CQfx3fsCrdcxyYgmDiK2y5v20QBCgH29MvwvkHWuSTHPtbqRs8JTv69wIQqYF5u8eCZYeWbNaoghSvcnsUSRst6su+yU5xkRU4LInOyJ+4ZeeE5rqRUdBRpUzmlcTUL3m01/LHccSNJfJ0K4YnRZd+3H9oBSl3u0L5qT1mbRfdbj+KWsWnCW4JYHvsoukyVa+zqPXBqtTINqkzAaIRZ1b2CtUMB0A3j5qqve5dCjCree3IcXCxAtabLGUHenWGuyrmXQrgoveOClzhedL0G21+CEg9me+EOuWtmlqN+DCHenAFArR4HSnd5iVjDn/wlE74u0Erz/0KbalaDv1yWJnx3NwLA8kGZ/U6JCwTmH6PmDfHTIQx/2C5Nv+PFPJraDIdVvYUXWHa3W3vC6vHYMlJ43ZpUeaNvcnxgZSYOR6WJWKiqN++ir2QbgRndrttiuZE1WmGUE16luLqT5dQ/xWrtkVrij1DpEw8F9zVTZphQaabr6hBcOlQeu9zZyuatCfX1DHv8WW8UctSnRBtNUujr5fz1zpuBEduM+59AHyLrvZvGTl/QmoRbhCBowmk2UQCO8ia5uMTP80rirkTwymLyHhR+Rn0VobUuq79s9wfhpgAZhnK8kz8wvim8pYNBNSCLSaxy/MteRHqpcmQvBNF7kig1pvShjmD4L0edbyVFPMBjOcty9dF8d3dmY8AAAXXuXtUBT7lVxx6ACLUYgGgnu5m2W3Z2/voEOLA4+EQhcICtCSJjPicgn9M90IIdFjTJ0EKugmGT/MxEkAwz508fU6LjNo+U/Ym8DqdBte41EH6WuttfRfg3utOoXQJtYRGr0UL8j8+vSgsK0riejZw9NeYmKV2qX+2HLF6M6bx7dMITugtFh2OBzLArQj1bWEyjCwhFmsZW9WXAAjqJno0ajfhVoATDAAKFBK3EDyUKminbyom9omts6Z0AABL8AAovX7ZQT4Euz9HfjQAAAF6AQBdBcj2I74c3aZtyAAA1kQ7sDml0Nu0dFsLOuIQk94EAdsDzun0qvIkXdY7ObKlPfed9freXmaqo7RdSNEctiFFtRjf0vpmZ7R7qRRXO/E3PDu0NYUXFYyDVxwi2sok9lwjxd0Dx26vdRnlAAAA" alt="Solidd Sitez logo">
       <span>Solidd Sitez</span>
     </div>
   </header>
 
-  <section class="hero" style="border-top:0; padding-top:12px;">
-    <h1>A website built like it means something.</h1>
-    <p class="lede">Solidd Sitez designs and builds fast, clean websites for businesses that are ready to look as good online as they are in person.</p>
-    <div class="cta"><a class="btn" href="#work">My Work</a></div>
-  </section>
+  <div class="hero">
+    <h1 class="rise" style="--i:1"><span class="thin">A website built</span> like it means <em>something.</em></h1>
+    <p class="lede rise" style="--i:2">Solidd Sitez designs and builds fast, clean websites for businesses that are ready to look as good online as they are in person.</p>
+    <div class="actions rise" style="--i:3"><a class="btn" href="#work">My Work</a></div>
+  </div>
 
   <section id="services">
-    <div class="section-head">
+    <div class="head reveal">
       <h2>What I build</h2>
-      <p>Here's what I can make for you.</p>
+      <p>Here’s what I can make for you.</p>
     </div>
-    <div class="services">
-      <div class="service">
+    <div class="rows">
+      <div class="row reveal" style="--i:0">
         <h3>One-page websites</h3>
-        <p>One simple page with everything people need to know about you. Best if you're just getting started.</p>
+        <p>One simple page with everything people need to know about you. Best if you’re just getting started.</p>
       </div>
-      <div class="service">
+      <div class="row reveal" style="--i:1">
         <h3>Multi-page websites</h3>
         <p>A website with several pages (like home, about, services, and contact), made just for your business.</p>
       </div>
-      <div class="service">
+      <div class="row reveal" style="--i:2">
         <h3>Online stores</h3>
         <p>A website where people can see your products and buy them.</p>
       </div>
@@ -192,54 +194,52 @@
   </section>
 
   <section id="work">
-    <div class="section-head bracket">
+    <div class="head reveal">
       <h2>Sites I recently created</h2>
       <p>No client sites up yet — these are quick mockups of the three builds above, so you can see the shape of each one.</p>
     </div>
-    <div class="mock-grid">
-      <div class="mock">
+    <div class="mock-grid reveal">
+      <div class="mock feature bracket">
         <div class="bar"><span></span><span></span><span></span></div>
-        <div class="body">
-          <div class="ph-line w60"></div>
-          <div class="ph-line w40"></div>
-          <div class="ph-block"></div>
-          <div class="label">One-page site</div>
+        <div class="mbody">
+          <div class="ln w50"></div>
+          <div class="ln w35"></div>
+          <div class="blk"></div>
+          <div class="cta-ph"></div>
+          <div class="cap">One-page website</div>
         </div>
       </div>
       <div class="mock">
         <div class="bar"><span></span><span></span><span></span></div>
-        <div class="body">
-          <div class="ph-line w40"></div>
-          <div class="ph-line w60"></div>
-          <div class="ph-line w40"></div>
-          <div class="label">Custom build</div>
+        <div class="mbody">
+          <div><span class="pill"></span><span class="pill"></span><span class="pill"></span></div>
+          <div class="blk"></div>
+          <div class="ln w70"></div>
+          <div class="ln w50"></div>
+          <div class="cap">Multi-page website</div>
         </div>
       </div>
       <div class="mock">
         <div class="bar"><span></span><span></span><span></span></div>
-        <div class="body">
-          <div class="ph-line w60"></div>
-          <div class="ph-block store">
-            <div></div><div></div><div></div><div></div>
-          </div>
-          <div class="label">Online store</div>
+        <div class="mbody">
+          <div class="ln w35"></div>
+          <div class="shop"><div></div><div></div><div></div><div></div></div>
+          <div class="cap">Online store</div>
         </div>
       </div>
     </div>
-    <p class="note">Real projects will replace these as soon as the first few are done.</p>
-    <p style="margin-top:28px"><a class="btn" href="#pricing">I want a website</a></p>
+    <p class="note reveal">Real projects will replace these as soon as the first few are done.</p>
+    <div class="work-cta reveal"><a class="btn" href="#pricing">I want a website</a></div>
   </section>
 
   <section id="pricing">
-    <div class="section-head">
+    <div class="head reveal">
       <h2>Pricing &amp; contact</h2>
-      <p>Simple, clear prices. Tell me what you need and I'll help you pick the right one.</p>
+      <p>Simple, clear prices. Tell me what you need and I’ll help you pick the right one.</p>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap reveal">
       <table>
-        <thead>
-          <tr><th>Service</th><th>What you get</th><th>Price</th></tr>
-        </thead>
+        <thead><tr><th>Service</th><th>What you get</th><th>Price</th></tr></thead>
         <tbody>
           <tr><td class="name">One-page websites</td><td class="desc">One simple page with everything people need to know about you.</td><td class="price">$100</td></tr>
           <tr><td class="name">Multi-page websites</td><td class="desc">Several pages (like home, about, services, and contact), made just for your business.</td><td class="price">$150</td></tr>
@@ -247,22 +247,36 @@
         </tbody>
       </table>
     </div>
-    <div class="contact" id="contact">
-      <h3>Contact me</h3>
-      <p>Ready to get started? Send me a brief overview of your business and the type of website you're interested in, and I'll get back to you with the next steps.</p>
-      <p>Email: <a href="mailto:hello@soliddsitez.com">hello@soliddsitez.com</a><br>Phone: <a href="tel:+14047064268">+1 404-706-4268</a></p>
-      <div class="btn-row">
-        <a class="btn" href="mailto:hello@soliddsitez.com">Email me to get started</a>
-        <a class="btn outline" href="tel:+14047064268">Call me</a>
+    <div class="contact reveal" id="contact">
+      <div>
+        <h3>Contact me</h3>
+        <p>Ready to get started? Send me a brief overview of your business and the type of website you’re interested in, and I’ll get back to you with the next steps.</p>
+      </div>
+      <div>
+        <p class="links" style="margin-top:0">Email: <a href="mailto:hello@soliddsitez.com">hello@soliddsitez.com</a><br>Phone: <a href="tel:+14047064268">+1 404-706-4268</a></p>
+        <div class="btn-row">
+          <a class="btn" href="mailto:hello@soliddsitez.com">Email me to get started</a>
+          <a class="btn outline" href="tel:+14047064268">Call me</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <p class="foot-note" style="margin-top:0">Solidd Sitez — website design &amp; build.</p>
-  </footer>
+  <footer>Solidd Sitez — website design &amp; build.</footer>
 
 </div>
 
+<script>
+  document.documentElement.classList.add('js');
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
 </body>
 </html>
